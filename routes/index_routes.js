@@ -1,14 +1,12 @@
-const { createFuelType , findFuelTypeByAny} = require("./fuel_types.routes");
-const { createGasStation, getAllGasStation } = require("./gas_station.routes");
-const { createGasStationBranch, findGasStationBranchByAny, findGasStationBranchByGasStation } = require("./gas_station_branch_routes");
+const fuelTypesRouter = require("./fuel_types.routes");
+const gasStationRouter = require("./gas_station.routes");
+const gasStationBranchRouter=require('./gas_station_branch.routes')
+const gasStationFuelTypeRouter=require('./gas_station_fuel_type.routes')
+const router = require("express").Router();
 
-const route = require("express").Router();
+router.use("/fuel_types", fuelTypesRouter);
+router.use("/gas_station", gasStationRouter);
+router.use("/gas_station_branch", gasStationBranchRouter);
+router.use("/gas_station_fuel_type", gasStationFuelTypeRouter);
 
-route.post("/fueltypes", createFuelType);
-route.get("/fueltypes/find", findFuelTypeByAny);
-route.post("/gasstationbranch/", createGasStationBranch);
-route.get("/gasstationbranch/findByStation", findGasStationBranchByGasStation);
-route.post("/gasstation", createGasStation);
-route.get("/gasstation", getAllGasStation);
-
-module.exports = route;
+module.exports = router;
